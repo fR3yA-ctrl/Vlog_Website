@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>Index</title>
+  </head>
+  <body
+    class="relative bg-[url('/Images/Great_Hall.jpg')] bg-cover bg-center text-slate-100"
+  >
+    <div class="absolute inset-0 bg-black/40"></div>
+
+    <header class="relative pt-10">
+      <h1 class="text-5xl font-bold text-center text-gray-400 mb-8">
+        Welcome to Hogwarts Castle
+      </h1>
+    </header>
+
+    <main class="p-10 m-10 text-gray-300">
+
+      <div class="flex flex-col md:flex-row items-center gap-8">
+    
+      <p class="text-lg leading-relaxed md:w-1/2">
+        Hogwarts School of Witchcraft and Wizardry is the finest magical school 
+        in the world. Hidden deep in the Scottish Highlands, it is a place where 
+        young witches and wizards discover their magical potential.
+      </p>
+
+        <img src="/Images/Castle_courtyard.jpg" 
+            alt="Hogwarts Courtyard" 
+            class="md:w-1/2 w-full rounded-2xl shadow-lg" />
+      </div>
+
+      <h2 class="text-3xl font-semibold text-gray-400 mt-10 mb-4">
+        History of Hogwarts
+      </h2>
+      <p class="mb-6 text-gray-300 leading-relaxed">
+        Hogwarts was founded over a thousand years ago by four great witches and
+        wizards: Godric Gryffindor, Helga Hufflepuff, Rowena Ravenclaw, and
+        Salazar Slytherin. Each founder valued different traits in their
+        students, which became the foundation of the four Hogwarts Houses.
+      </p>
+    </main>
+
+    <nav class="relative z-10 flex flex-wrap gap-10 p-10 mt-40 justify-center">
+      <a href="Hogwarts.html">
+        <div
+          class="relative bg-slate-900 h-40 w-40 rounded-full overflow-hidden flex items-center justify-center transition-transform duration-300 hover:scale-110 hover:shadow-[0_0_30px_rgba(255,255,255,0.9)]"
+        >
+          <img
+            src="/Images/hogwarts_graphic.png"
+            alt="Hogwarts logo"
+            class="h-full w-full object-cover opacity-70"
+          />
+          <div
+            class="absolute text-center font-bold text-slate-100 text-lg font-['Cinzel_Decorative']"
+          >
+            Hogwarts
+          </div>
+        </div>
+      </a>
+
+
+
+    <footer class="relative z-10 text-center mt-16 pb-6 text-slate-300 italic">
+      “It matters not what someone is born, but what they grow to be.”
+    </footer>
+  </body>
+</html>
