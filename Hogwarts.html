@@ -3,73 +3,685 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Hogwarts: A School of Witchcraft and Wizardry</title>
     <link
-      href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:wght@400;600&display=swap"
       rel="stylesheet"
     />
-
-    <title>Index</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px) scale(1);
+          opacity: 0.6;
+        }
+        50% {
+          transform: translateY(-40px) scale(1.3);
+          opacity: 1;
+        }
+      }
+    </style>
   </head>
+
   <body
-    class="relative bg-[url('/Images/Great_Hall.jpg')] bg-cover bg-center text-slate-100"
+    class="relative min-h-screen bg-[#0b0c10] text-[#e0d8b0] font-['Cormorant_Garamond'] overflow-x-hidden"
   >
-    <div class="absolute inset-0 bg-black/40"></div>
+    <!-- Background Layers -->
+    <div
+      class="absolute inset-0 bg-[url('/Images/hogwarts-hall-night.jpg')] bg-cover bg-center opacity-20"
+    ></div>
+    <div
+      class="absolute inset-0 bg-gradient-to-b from-[#000000]/70 via-[#0b0c10]/90 to-[#0b0c10]"
+    ></div>
 
-    <header class="relative pt-10">
-      <h1 class="text-5xl font-bold text-center text-gray-400 mb-8">
-        Welcome to Hogwarts Castle
-      </h1>
-    </header>
+    <!-- Floating Candlelights -->
+    <div
+      id="floating-lights"
+      class="absolute inset-0 overflow-hidden pointer-events-none"
+    ></div>
 
-    <main class="p-10 m-10 text-gray-300">
+    <style>
+      /* Flicker + float animation */
+      @keyframes float {
+        0% {
+          transform: translate(0, 0) scale(1);
+          opacity: 0.6;
+        }
+        25% {
+          transform: translate(5px, -10px) scale(1.1);
+          opacity: 0.8;
+        }
+        50% {
+          transform: translate(-5px, -20px) scale(0.9);
+          opacity: 0.5;
+        }
+        75% {
+          transform: translate(5px, -10px) scale(1);
+          opacity: 0.7;
+        }
+        100% {
+          transform: translate(0, 0) scale(1);
+          opacity: 0.6;
+        }
+      }
 
-      <div class="flex flex-col md:flex-row items-center gap-8">
-    
-      <p class="text-lg leading-relaxed md:w-1/2">
-        Hogwarts School of Witchcraft and Wizardry is the finest magical school 
-        in the world. Hidden deep in the Scottish Highlands, it is a place where 
-        young witches and wizards discover their magical potential.
-      </p>
+      .floating-light {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(2px);
+        pointer-events: none;
+      }
+    </style>
 
-        <img src="/Images/Castle_courtyard.jpg" 
-            alt="Hogwarts Courtyard" 
-            class="md:w-1/2 w-full rounded-2xl shadow-lg" />
-      </div>
+    <!-- Floating Candlelights -->
+    <div
+      id="floating-lights"
+      class="absolute inset-0 overflow-hidden pointer-events-none"
+    ></div>
 
-      <h2 class="text-3xl font-semibold text-gray-400 mt-10 mb-4">
-        History of Hogwarts
-      </h2>
-      <p class="mb-6 text-gray-300 leading-relaxed">
-        Hogwarts was founded over a thousand years ago by four great witches and
-        wizards: Godric Gryffindor, Helga Hufflepuff, Rowena Ravenclaw, and
-        Salazar Slytherin. Each founder valued different traits in their
-        students, which became the foundation of the four Hogwarts Houses.
-      </p>
-    </main>
+    <style>
+      /* Flicker + float animation */
+      @keyframes float {
+        0% {
+          transform: translate(0, 0) scale(1);
+          opacity: 0.6;
+        }
+        25% {
+          transform: translate(5px, -10px) scale(1.1);
+          opacity: 0.8;
+        }
+        50% {
+          transform: translate(-5px, -20px) scale(0.9);
+          opacity: 0.5;
+        }
+        75% {
+          transform: translate(5px, -10px) scale(1);
+          opacity: 0.7;
+        }
+        100% {
+          transform: translate(0, 0) scale(1);
+          opacity: 0.6;
+        }
+      }
 
-    <nav class="relative z-10 flex flex-wrap gap-10 p-10 mt-40 justify-center">
-      <a href="Hogwarts.html">
-        <div
-          class="relative bg-slate-900 h-40 w-40 rounded-full overflow-hidden flex items-center justify-center transition-transform duration-300 hover:scale-110 hover:shadow-[0_0_30px_rgba(255,255,255,0.9)]"
+      .floating-light {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(2px);
+        pointer-events: none;
+      }
+    </style>
+
+    <script>
+      const container = document.getElementById("floating-lights");
+      const colors = ["#b8860b", "#daa520", "#ffd700"]; // warm candle shades
+      const totalLights = 50; // more lights for better dispersion
+
+      for (let i = 0; i < totalLights; i++) {
+        const light = document.createElement("div");
+        const size = Math.random() * 6 + 2; // size between 2px - 8px
+        light.className = "floating-light";
+        light.style.width = `${size}px`;
+        light.style.height = `${size}px`;
+        // dispersed across the page randomly
+        light.style.left = `${Math.random() * 100}%`;
+        light.style.top = `${Math.random() * 100}%`;
+        light.style.backgroundColor =
+          colors[Math.floor(Math.random() * colors.length)];
+        light.style.opacity = 0.3 + Math.random() * 0.7; // varied opacity
+        // vary animation duration for randomness
+        light.style.animation = `float ${
+          6 + Math.random() * 8
+        }s ease-in-out infinite`;
+        container.appendChild(light);
+      }
+    </script>
+
+    <a
+      href="index.html"
+      class="fixed top-6 left-6 bg-[#111827]/80 border border-[#d4af37]/40 text-[#d4af37] px-6 py-2 rounded-xl font-['Cinzel_Decorative'] shadow-lg hover:shadow-[0_0_15px_rgba(212,175,55,0.5)] hover:bg-[#111827]/90 transition-all duration-300 z-50"
+    >
+      ← Return
+    </a>
+
+    <!-- Main Content -->
+    <main class="relative z-10 max-w-5xl mx-auto px-6 py-16">
+      <!-- Introduction -->
+      <section class="text-center mb-20">
+        <h1
+          class="text-5xl font-['Cinzel_Decorative'] text-[#b8860b] mb-6 drop-shadow-md"
         >
-          <img
-            src="/Images/hogwarts_graphic.png"
-            alt="Hogwarts logo"
-            class="h-full w-full object-cover opacity-70"
-          />
+          Hogwarts School of Witchcraft and Wizardry
+        </h1>
+        <p class="text-[#e0d8b0]/90 text-lg max-w-3xl mx-auto leading-relaxed">
+          Founded over a thousand years ago by the four greatest witches and
+          wizards of their time, Hogwarts remains a haven for magical learning,
+          friendship, and discovery. Hidden deep in the Scottish Highlands, the
+          castle’s enchanted halls glow softly at night — whispering secrets of
+          spells, history, and courage.
+        </p>
+      </section>
+
+      <!-- Founders -->
+      <section class="mb-20">
+        <h2
+          class="text-4xl text-[#b8860b] font-['Cinzel_Decorative'] mb-8 text-center"
+        >
+          The Founders of Hogwarts
+        </h2>
+        <div class="grid md:grid-cols-2 gap-8 text-[#e0d8b0]/90">
           <div
-            class="absolute text-center font-bold text-slate-100 text-lg font-['Cinzel_Decorative']"
+            class="bg-[#1a1b20]/80 p-6 rounded-2xl shadow-lg border border-[#b8860b]/30 hover:shadow-[0_0_20px_rgba(184,134,11,0.5)] transition-all"
           >
-            Hogwarts
+            <h3 class="text-[#b8860b] text-2xl mb-2">Godric Gryffindor</h3>
+            <p>
+              Brave and chivalrous, he valued daring and courage above all. His
+              sword and spirit live on in his house’s lion-hearted students.
+            </p>
+          </div>
+
+          <div
+            class="bg-[#1a1b20]/80 p-6 rounded-2xl shadow-lg border border-[#b8860b]/30 hover:shadow-[0_0_20px_rgba(184,134,11,0.5)] transition-all"
+          >
+            <h3 class="text-[#b8860b] text-2xl mb-2">Helga Hufflepuff</h3>
+            <p>
+              Kind and fair, she accepted all students and valued hard work and
+              loyalty. Her warmth endures through the enchanted kitchens and
+              halls of Hogwarts.
+            </p>
+          </div>
+
+          <div
+            class="bg-[#1a1b20]/80 p-6 rounded-2xl shadow-lg border border-[#b8860b]/30 hover:shadow-[0_0_20px_rgba(184,134,11,0.5)] transition-all"
+          >
+            <h3 class="text-[#b8860b] text-2xl mb-2">Rowena Ravenclaw</h3>
+            <p>
+              Wise and creative, she prized intelligence and wit. Her diadem
+              symbolizes the pursuit of endless knowledge.
+            </p>
+          </div>
+
+          <div
+            class="bg-[#1a1b20]/80 p-6 rounded-2xl shadow-lg border border-[#b8860b]/30 hover:shadow-[0_0_20px_rgba(184,134,11,0.5)] transition-all"
+          >
+            <h3 class="text-[#b8860b] text-2xl mb-2">Salazar Slytherin</h3>
+            <p>
+              Ambitious and cunning, he believed in greatness through heritage
+              and talent. Though controversial, his influence shaped Hogwarts’
+              destiny forever.
+            </p>
           </div>
         </div>
-      </a>
+      </section>
 
+      <!-- Divider -->
+      <div class="flex justify-center my-16">
+        <div
+          class="w-24 h-[2px] bg-gradient-to-r from-transparent via-[#C9A14A] to-transparent"
+        ></div>
+      </div>
 
+      <!-- Subjects Taught Section -->
+      <section
+        class="mt-8 fade-up bg-[#1a1b20]/60 p-10 rounded-2xl shadow-lg max-w-6xl mx-auto"
+      >
+        <h2
+          class="text-3xl font-semibold text-[#b8860b] text-center mb-8 font-['Cinzel_Decorative']"
+        >
+          Subjects Taught at Hogwarts
+        </h2>
 
-    <footer class="relative z-10 text-center mt-16 pb-6 text-slate-300 italic">
-      “It matters not what someone is born, but what they grow to be.”
-    </footer>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Core subjects -->
+          <div
+            class="bg-[#1a1b20]/80 p-6 rounded-xl shadow-md hover:shadow-[#C9A14A]/30 transition-all duration-300 hover:-translate-y-1"
+          >
+            <h3
+              class="text-2xl text-center font-semibold text-[#b8860b] mb-3 font-['Cinzel']"
+            >
+              Core Disciplines
+            </h3>
+            <ul
+              class="text-m text-gray-300 space-y-2 font-['Cormorant_Garamond']"
+            >
+              <li>
+                <strong>Charms</strong> — The study of spellcasting for everyday
+                enchantments.
+              </li>
+              <li>
+                <strong>Transfiguration</strong> — Principles and practice of
+                changing form and matter.
+              </li>
+              <li>
+                <strong>Potions</strong> — Brewing, ingredients, safety, and
+                potion theory.
+              </li>
+              <li>
+                <strong>Defence Against the Dark Arts</strong> — Training to
+                counter dark magic.
+              </li>
+              <li>
+                <strong>History of Magic</strong> — Exploration of magical
+                events, laws, and legends.
+              </li>
+            </ul>
+          </div>
+
+          <!-- Practical & natural magic -->
+          <div
+            class="bg-[#1a1b20]/80 p-6 rounded-xl shadow-md hover:shadow-[#C9A14A]/30 transition-all duration-300 hover:-translate-y-1"
+          >
+            <h3
+              class="text-2xl text-center font-semibold text-[#b8860b] mb-3 font-['Cinzel']"
+            >
+              Practical & Natural Magic
+            </h3>
+            <ul
+              class="text-m text-gray-300 space-y-2 font-['Cormorant_Garamond']"
+            >
+              <li>
+                <strong>Herbology</strong> — Study of magical plants and their
+                uses.
+              </li>
+              <li>
+                <strong>Care of Magical Creatures</strong> — Handling and
+                understanding magical fauna.
+              </li>
+              <li>
+                <strong>Flying</strong> — Broomwork fundamentals and flight
+                safety for beginners.
+              </li>
+              <li>
+                <strong>Arithmancy</strong> — Magical numerology and symbolic
+                calculations.
+              </li>
+            </ul>
+          </div>
+
+          <!-- Special topics & electives -->
+          <div
+            class="bg-[#1a1b20]/80 p-6 rounded-xl shadow-md hover:shadow-[#C9A14A]/30 transition-all duration-300 hover:-translate-y-1"
+          >
+            <h3
+              class="text-2xl text-center font-semibold text-[#b8860b] mb-3 font-['Cinzel']"
+            >
+              Electives & Special Topics
+            </h3>
+            <ul
+              class="text-m text-gray-300 space-y-2 font-['Cormorant_Garamond']"
+            >
+              <li>
+                <strong>Divination</strong> — Techniques for foreseeing and
+                interpreting omens.
+              </li>
+              <li>
+                <strong>Ancient Runes</strong> — Study of magical scripts and
+                rune translation.
+              </li>
+              <li>
+                <strong>Study of Defensive Objects</strong> — Analysis of wards
+                and enchanted artifacts.
+              </li>
+              <li>
+                <strong>Magical Theory Seminars</strong> — Ethical and
+                theoretical foundations of magic.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Divider -->
+      <div class="flex justify-center my-16">
+        <div
+          class="w-24 h-[2px] bg-gradient-to-r from-transparent via-[#C9A14A] to-transparent"
+        ></div>
+      </div>
+
+      <!-- Professors -->
+      <section class="mb-20">
+        <h2
+          class="text-4xl text-[#b8860b] font-['Cinzel_Decorative'] mb-8 text-center"
+        >
+          Professors of Hogwarts
+        </h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 text-[#e0d8b0]/90">
+          <div
+            class="bg-[#1a1b20]/80 p-6 rounded-2xl border border-[#b8860b]/30 shadow-lg hover:shadow-[0_0_20px_rgba(184,134,11,0.5)] transition-all"
+          >
+            <img
+              src="/Images/dumbledore.jpg"
+              alt="Dumbledore"
+              class="w-full h-56 object-cover rounded-lg mb-3"
+            />
+            <h3 class="text-[#b8860b] text-2xl mb-2">Albus Dumbledore</h3>
+            <p>
+              <strong>Headmaster</strong> – Wise, kind, and endlessly powerful,
+              Dumbledore guided generations of young witches and wizards with
+              compassion and brilliance.
+            </p>
+          </div>
+
+          <div
+            class="bg-[#1a1b20]/80 p-6 rounded-2xl border border-[#b8860b]/30 shadow-lg hover:shadow-[0_0_20px_rgba(184,134,11,0.5)] transition-all"
+          >
+            <img
+              src="/Images/mcgonagall.png"
+              alt="McGonagall"
+              class="w-full h-56 object-cover rounded-lg mb-3"
+            />
+            <h3 class="text-[#b8860b] text-2xl mb-2">Minerva McGonagall</h3>
+            <p>
+              <strong>Transfiguration Professor</strong> – Stern yet fair, she
+              was a master of discipline and transformation, both magical and
+              moral.
+            </p>
+          </div>
+
+          <div
+            class="bg-[#1a1b20]/80 p-6 rounded-2xl border border-[#b8860b]/30 shadow-lg hover:shadow-[0_0_20px_rgba(184,134,11,0.5)] transition-all"
+          >
+            <img
+              src="/Images/snape.jpg"
+              alt="Severus Snape"
+              class="w-full h-56 object-cover rounded-lg mb-3"
+            />
+            <h3 class="text-[#b8860b] text-2xl mb-2">Severus Snape</h3>
+            <p>
+              <strong>Potions & Defence Against the Dark Arts Professor</strong>
+              – Brilliant, complex, and brave beyond measure, his loyalty
+              defined the shadows of Hogwarts’ history.
+            </p>
+          </div>
+
+          <!-- Filius Flitwick -->
+          <div
+            class="bg-[#1a1b20]/80 p-6 rounded-2xl border border-[#b8860b]/30 shadow-lg hover:shadow-[0_0_20px_rgba(184,134,11,0.5)] transition-all"
+          >
+            <img
+              src="/Images/flitwick.png"
+              alt="Filius Flitwick"
+              class="w-full h-56 object-cover rounded-lg mb-3"
+            />
+            <h3 class="text-[#b8860b] text-2xl mb-2">Filius Flitwick</h3>
+            <p>
+              <strong>Charms Professor</strong> – A cheerful and brilliant
+              wizard who makes magic come alive in every lesson.
+            </p>
+          </div>
+
+          <!-- Pomona Sprout -->
+          <div
+            class="bg-[#1a1b20]/80 p-6 rounded-2xl border border-[#b8860b]/30 shadow-lg hover:shadow-[0_0_20px_rgba(184,134,11,0.5)] transition-all"
+          >
+            <img
+              src="/Images/sprout.png"
+              alt="Pomona Sprout"
+              class="w-full h-56 object-cover rounded-lg mb-3"
+            />
+            <h3 class="text-[#b8860b] text-2xl mb-2">Pomona Sprout</h3>
+            <p>
+              <strong>Herbology Professor</strong> – Warm and earthy, she
+              teaches students to appreciate the wonders (and dangers) of
+              magical plants.
+            </p>
+          </div>
+
+          <!-- Sybill Trelawney -->
+          <div
+            class="bg-[#1a1b20]/80 p-6 rounded-2xl border border-[#b8860b]/30 shadow-lg hover:shadow-[0_0_20px_rgba(184,134,11,0.5)] transition-all"
+          >
+            <img
+              src="/Images/trelawney.png"
+              alt="Sybill Trelawney"
+              class="w-full h-56 object-cover rounded-lg mb-3"
+            />
+            <h3 class="text-[#b8860b] text-2xl mb-2">Sybill Trelawney</h3>
+            <p>
+              <strong>Divination Professor</strong> – Mysterious and eccentric,
+              forever peering into the mist for visions of the future.
+            </p>
+          </div>
+
+          <!-- Aurora Sinistra -->
+          <div
+            class="bg-[#1a1b20]/80 p-6 rounded-2xl border border-[#b8860b]/30 shadow-lg hover:shadow-[0_0_20px_rgba(184,134,11,0.5)] transition-all"
+          >
+            <img
+              src="/Images/sinistra.png"
+              alt="Aurora Sinistra"
+              class="w-full h-56 object-cover rounded-lg mb-3"
+            />
+            <h3 class="text-[#b8860b] text-2xl mb-2">Aurora Sinistra</h3>
+            <p>
+              <strong>Astronomy Professor</strong> – Graceful and scholarly, she
+              helps students navigate the stars above the castle towers.
+            </p>
+          </div>
+
+          <!-- Cuthbert Binns -->
+          <div
+            class="bg-[#1a1b20]/80 p-6 rounded-2xl border border-[#b8860b]/30 shadow-lg hover:shadow-[0_0_20px_rgba(184,134,11,0.5)] transition-all"
+          >
+            <img
+              src="/Images/binns.png"
+              alt="Cuthbert Binns"
+              class="w-full h-56 object-cover rounded-lg mb-3"
+            />
+            <h3 class="text-[#b8860b] text-2xl mb-2">Cuthbert Binns</h3>
+            <p>
+              <strong>History of Magic Professor</strong> – The only ghost
+              teacher at Hogwarts, known for his endless (and occasionally
+              sleepy) lectures.
+            </p>
+          </div>
+
+          <!-- Rubeus Hagrid -->
+          <div
+            class="bg-[#1a1b20]/80 p-6 rounded-2xl border border-[#b8860b]/30 shadow-lg hover:shadow-[0_0_20px_rgba(184,134,11,0.5)] transition-all"
+          >
+            <img
+              src="/Images/hagrid.png"
+              alt="Rubeus Hagrid"
+              class="w-full h-56 object-cover rounded-lg mb-3"
+            />
+            <h3 class="text-[#b8860b] text-2xl mb-2">Rubeus Hagrid</h3>
+            <p>
+              <strong
+                >Keeper of Keys and Grounds / Care of Magical Creatures
+                Professor</strong
+              >
+              – Big-hearted and brave, with a deep love for all creatures.
+            </p>
+          </div>
+
+          <!-- Madam Hooch -->
+          <div
+            class="bg-[#1a1b20]/80 p-6 rounded-2xl border border-[#b8860b]/30 shadow-lg hover:shadow-[0_0_20px_rgba(184,134,11,0.5)] transition-all"
+          >
+            <img
+              src="/Images/hooch.png"
+              alt="Madam Hooch"
+              class="w-full h-56 object-cover rounded-lg mb-3"
+            />
+            <h3 class="text-[#b8860b] text-2xl mb-2">Madam Rolanda Hooch</h3>
+            <p>
+              <strong>Flying Instructor and Quidditch Referee</strong> –
+              Sharp-eyed and spirited, she ensures every student learns to soar
+              safely.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Defence Against the Dark Arts -->
+      <section class="mb-20">
+        <h2
+          class="text-4xl text-[#b8860b] font-['Cinzel_Decorative'] mb-8 text-center"
+        >
+          Defence Against the Dark Arts
+        </h2>
+        <div
+          class="space-y-4 text-[#e0d8b0]/100 max-w-3xl mx-auto leading-relaxed"
+        >
+          <p>
+            <strong>Remus Lupin</strong> – Kind, intelligent, and one of the
+            best Defence teachers Hogwarts ever had.
+          </p>
+          <p>
+            <strong>Gilderoy Lockhart</strong> – Flashy but incompetent
+            celebrity wizard.
+          </p>
+          <p>
+            <strong>Dolores Umbridge</strong> – Strict and cruel
+            Ministry-appointed teacher.
+          </p>
+          <p>
+            <strong>Mad-Eye Moody (Imposter)</strong> – Known for his vigilance,
+            though replaced by Barty Crouch Jr. in disguise.
+          </p>
+        </div>
+      </section>
+
+      <!-- Other Staff -->
+      <section class="mb-20">
+        <h2
+          class="text-3xl text-[#b8860b] font-['Cinzel_Decorative'] mb-8 text-center"
+        >
+          Other Staff
+        </h2>
+        <div
+          class="grid md:grid-cols-2 gap-8 text-[#e0d8b0]/90 max-w-3xl mx-auto"
+        >
+          <div
+            class="bg-[#1a1b20]/80 p-6 rounded-2xl border border-[#b8860b]/30 shadow-lg hover:shadow-[0_0_20px_rgba(184,134,11,0.5)] transition-all"
+          >
+            <img
+              src="/Images/filch.jpg"
+              alt="Argus Filch"
+              class="w-full h-56 object-cover rounded-lg mb-3"
+            />
+            <h3 class="text-[#b8860b] text-2xl mb-2">Argus Filch</h3>
+            <p>
+              <strong>Caretaker</strong> – Gruff but dedicated, keeping Hogwarts
+              tidy through every prank and potion mishap.
+            </p>
+          </div>
+
+          <div
+            class="bg-[#1a1b20]/80 p-6 rounded-2xl border border-[#b8860b]/30 shadow-lg hover:shadow-[0_0_20px_rgba(184,134,11,0.5)] transition-all"
+          >
+            <img
+              src="/Images/pomfrey.png"
+              alt="Madam Pomfrey"
+              class="w-full h-56 object-cover rounded-lg mb-3"
+            />
+            <h3 class="text-[#b8860b] text-2xl mb-2">Madam Poppy Pomfrey</h3>
+            <p>
+              <strong>Matron</strong> – Expert healer of the hospital wing,
+              she’s seen every hex, potion mishap, and Quidditch injury
+              imaginable.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Subjects & Schedule -->
+      <section class="mb-20">
+        <h2
+          class="text-4xl text-[#b8860b] font-['Cinzel_Decorative'] mb-8 text-center"
+        >
+          Subjects & Student Life
+        </h2>
+        <p class="text-center text-[#e0d8b0]/80 max-w-3xl mx-auto mb-10">
+          Hogwarts offers a rich curriculum blending spellwork, theory, and
+          adventure. Students attend both practical lessons in classrooms and
+          fieldwork across the castle grounds.
+        </p>
+        <!---TimeTable-->
+        <section class="mt-16 fade-up">
+          <h3 class="cinzel text-2xl text-[#046A38] text-center mb-6">
+            Sample Hogwarts Timetable – Year 5 Student
+          </h3>
+
+          <div class="overflow-x-auto max-w-5xl mx-auto">
+            <table
+              class="min-w-full border border-[#046A38]/40 text-gray-300 rounded-xl overflow-hidden"
+            >
+              <thead class="bg-slate-800/80 text-[#046A38] uppercase text-sm">
+                <tr>
+                  <th class="py-3 px-4 text-left border-b border-[#065F46]/40">
+                    Day
+                  </th>
+                  <th class="py-3 px-4 text-left border-b border-[#046A38]/40">
+                    Morning
+                  </th>
+                  <th class="py-3 px-4 text-left border-b border-[#046A38]/40">
+                    Afternoon
+                  </th>
+                  <th class="py-3 px-4 text-left border-b border-[#046A38]/40">
+                    Evening
+                  </th>
+                </tr>
+              </thead>
+
+              <tbody
+                class="bg-slate-900/60 divide-y divide-[#046A38]/30 text-sm font-['EB_Garamond']"
+              >
+                <tr class="hover:bg-slate-800/60 transition">
+                  <td class="py-3 px-4 font-semibold text-[#046A38]">Monday</td>
+                  <td class="py-3 px-4">Transfiguration</td>
+                  <td class="py-3 px-4">Herbology</td>
+                  <td class="py-3 px-4">Study in the Library</td>
+                </tr>
+                <tr class="hover:bg-slate-800/60 transition">
+                  <td class="py-3 px-4 font-semibold text-[#046A38]">
+                    Tuesday
+                  </td>
+                  <td class="py-3 px-4">Charms</td>
+                  <td class="py-3 px-4">Defence Against the Dark Arts</td>
+                  <td class="py-3 px-4">Astronomy Practice</td>
+                </tr>
+                <tr class="hover:bg-slate-800/60 transition">
+                  <td class="py-3 px-4 font-semibold text-[#046A38]">
+                    Wednesday
+                  </td>
+                  <td class="py-3 px-4">Potions</td>
+                  <td class="py-3 px-4">Care of Magical Creatures</td>
+                  <td class="py-3 px-4">Quidditch Training</td>
+                </tr>
+                <tr class="hover:bg-slate-800/60 transition">
+                  <td class="py-3 px-4 font-semibold text-[#046A38]">
+                    Thursday
+                  </td>
+                  <td class="py-3 px-4">History of Magic</td>
+                  <td class="py-3 px-4">Divination</td>
+                  <td class="py-3 px-4">Study Group</td>
+                </tr>
+                <tr class="hover:bg-slate-800/60 transition">
+                  <td class="py-3 px-4 font-semibold text-[#046A38]">Friday</td>
+                  <td class="py-3 px-4">Ancient Runes</td>
+                  <td class="py-3 px-4">Flying / Quidditch</td>
+                  <td class="py-3 px-4">Free Period</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="text-gray-400 text-sm text-center italic mt-4">
+            *Schedule varies by House and year level. Astronomy classes take
+            place at night under the stars.*
+          </p>
+        </section>
+      </section>
+
+      <!-- Footer -->
+      <footer
+        class="relative z-10 text-center mt-20 pb-10 text-gray-400 italic font-['Cormorant_Garamond']"
+      >
+        "I solemnly swear that I am up to no good.""
+      </footer>
+    </main>
   </body>
 </html>

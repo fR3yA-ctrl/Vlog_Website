@@ -4,75 +4,213 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <title>Hogwarts Houses</title>
 
-    <title>Index</title>
+    <style>
+      /* Twinkle animation */
+      @keyframes twinkle {
+        0%,
+        100% {
+          opacity: 0.2;
+          transform: translateY(0);
+        }
+        50% {
+          opacity: 1;
+          transform: translateY(-6px);
+        }
+      }
+
+      /* Fade in cards */
+      @keyframes fadeInUp {
+        0% {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .sparkle {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        opacity: 0.5;
+        animation: twinkle 3s infinite ease-in-out;
+      }
+
+      .fade-in {
+        animation: fadeInUp 1s ease forwards;
+      }
+    </style>
   </head>
-  <body
-    class="bg-[url('hogwarts_castle.jpg')] bg-cover bg-center bg-opacity-100 text-slate-100"
+
+  <a
+    href="index.html"
+    class="fixed top-6 left-6 bg-[#111827]/80 border border-[#d4af37]/40 text-[#d4af37] px-6 py-2 rounded-xl font-['Cinzel_Decorative'] shadow-lg hover:shadow-[0_0_15px_rgba(212,175,55,0.5)] hover:bg-[#111827]/90 transition-all duration-300 z-50"
   >
-    <header>
-      <nav class="text-center">
-        <a
-          class="text-3xl font-bold underline text-clifford hover:text-green-500 m-5"
-          href="/index.html"
-          >Home</a
-        >
-        <a
-          class="text-3xl font-bold underline text-clifford hover:text-green-500 m-5"
-          href="/about.html"
-          >The Sorting</a
-        >
-        <a
-          class="text-3xl font-bold underline text-clifford hover:text-green-500 m-5"
-          href="/Houses.html"
-          >Hogwarts Houses</a
-        >
-      </nav>
+    ← Return
+  </a>
+
+  <body
+    class="relative min-h-screen bg-[#0a0a0f] text-gray-200 overflow-x-hidden"
+  >
+    <!-- Background layers -->
+    <div
+      class="absolute inset-0 bg-[url('/Images/hogwarts_castle.jpg')] bg-cover bg-center opacity-20 blur-sm"
+    ></div>
+    <div
+      class="absolute inset-0 bg-gradient-to-b from-[#0a0a0f]/80 via-[#0a0a0f]/60 to-[#000]/90"
+    ></div>
+
+    <!-- Floating sparkles -->
+    <div class="sparkle top-10 left-1/4 bg-yellow-300"></div>
+    <div class="sparkle top-1/3 right-1/5 bg-yellow-300 delay-300"></div>
+    <div class="sparkle bottom-1/4 left-1/3 bg-yellow-300 delay-700"></div>
+    <div class="sparkle bottom-1/5 right-1/4 bg-yellow-300 delay-500"></div>
+
+    <!-- Header -->
+    <header class="relative pt-20 text-center">
+      <h1
+        class="text-5xl md:text-6xl font-['Cinzel_Decorative'] text-[#d4af37] drop-shadow-lg"
+      >
+        Hogwarts Houses
+      </h1>
+      <p
+        class="mt-6 text-lg font-['Cormorant_Garamond'] text-gray-300 max-w-3xl mx-auto leading-relaxed"
+      >
+        Discover the four houses of Hogwarts: Gryffindor, Slytherin, Hufflepuff,
+        and Ravenclaw. Hover over a house to learn its traits, then click to
+        explore more!
+      </p>
     </header>
 
-      <div class="m-30 bg-2B4B80-500 space-y-4">
-        <div>
-          <h2 class="font-bold text-xl">About the Houses</h2>
-          <p>
-            The Hogwarts houses—Gryffindor, Hufflepuff, Ravenclaw, and Slytherin—are the four living and learning communities at Hogwarts School of Witchcraft and Wizardry, each founded by one of the four original founders and representing distinct core values. Students are sorted into their respective houses by the Sorting Hat, which assesses their personality and values to determine where they will best thrive. Each house forms a community with its own common room, dormitories, and Quidditch team, competing for the House Cup based on earned points. 
+    <!-- House Cards -->
+    <main
+      class="relative z-10 max-w-6xl mx-auto px-6 mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 text-center"
+    >
+      <!-- Gryffindor -->
+      <a
+        href="gryffindor.html"
+        class="relative group w-64 h-80 cursor-pointer overflow-hidden rounded-2xl shadow-lg transition-all duration-500"
+      >
+        <img
+          src="/Images/gryffindor.png"
+          alt="Gryffindor"
+          class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+        />
+        <div
+          class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 flex flex-col justify-center items-center p-4 transition-all duration-500"
+        >
+          <h2 class="text-xl text-yellow-300 font-['Cinzel_Decorative'] mb-2">
+            Gryffindor
+          </h2>
+          <p class="text-gray-200 text-center">
+            Bravery, daring, chivalry, and courage. Famous members: Harry
+            Potter.
           </p>
-          <br>
         </div>
+      </a>
 
-        <div>
-          <h2 class="font-bold text-xl">House Systems</h2>
-          <p>
-           Houses at Hogwarts were both the living and learning communities for its students. Each year's group of students in the same House shared the same dormitory and many classes. The houses competed throughout the school year, by earning and losing points for behaviour. The House with the most points won the House Cup. Each House also had its own Quidditch team that competed for the Inter-House Quidditch Cup. These two competitions bred rivalries between the Houses, the greatest of which was that between Gryffindor and Slytherin.[
+      <!-- Slytherin -->
+      <a
+        href="slytherin.html"
+        class="relative group w-64 h-80 cursor-pointer overflow-hidden rounded-2xl shadow-lg transition-all duration-500"
+      >
+        <img
+          src="/Images/slytherin.png"
+          alt="Slytherin"
+          class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+        />
+        <div
+          class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 flex flex-col justify-center items-center p-4 transition-all duration-500"
+        >
+          <h2 class="text-xl text-green-400 font-['Cinzel_Decorative'] mb-2">
+            Slytherin
+          </h2>
+          <p class="text-gray-200 text-center">
+            Cunning, ambition, and resourcefulness. Famous members: Severus
+            Snape.
           </p>
         </div>
+      </a>
 
-        <div>
-          <h2 class="font-bold text-xl">The Sorting of the Sorting Hat</h2>
-          <p>
-            The Sorting Hat assigned students to different houses based on the
-            qualities that each of the four founders valued most in their
-            students; Godric Gryffindor valued bravery and chivalry, Helga
-            Hufflepuff valued hard work and loyalty, Rowena Ravenclaw valued
-            intelligence and creativity, and Salazar Slytherin valued ambition
-            and cunning. Anyone who did not possess any of these qualities went
-            to Hufflepuff house by default. The Sorting Hat's decision didn't
-            always seem to make sense at first, but ultimately, the Sorting Hat
-            was never wrong. The decision of the Sorting Hat was generally
-            considered to be final, and whichever house a student was sorted
-            into would be their house for the entirety of their time at
-            Hogwarts.
+      <!-- Hufflepuff -->
+      <a
+        href="hufflepuff.html"
+        class="relative group w-64 h-80 cursor-pointer overflow-hidden rounded-2xl shadow-lg transition-all duration-500"
+      >
+        <img
+          src="/Images/hufflepuff.png"
+          alt="Hufflepuff"
+          class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+        />
+        <div
+          class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 flex flex-col justify-center items-center p-4 transition-all duration-500"
+        >
+          <h2 class="text-xl text-yellow-300 font-['Cinzel_Decorative'] mb-2">
+            Hufflepuff
+          </h2>
+          <p class="text-gray-200 text-center">
+            Loyalty, hard work, patience, and fair play. Famous members: Cedric
+            Diggory.
           </p>
-          <br />
-          <p>
-            The Sorting Hat's decision could be influenced somewhat by the
-            desires of the wearer.
-          </p>
-    
         </div>
-      </div>
+      </a>
+
+      <!-- Ravenclaw -->
+      <a
+        href="ravenclaw.html"
+        class="relative group w-64 h-80 cursor-pointer overflow-hidden rounded-2xl shadow-lg transition-all duration-500"
+      >
+        <img
+          src="/Images/ravenclaw.png"
+          alt="Ravenclaw"
+          class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+        />
+        <div
+          class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 flex flex-col justify-center items-center p-4 transition-all duration-500"
+        >
+          <h2 class="text-xl text-blue-400 font-['Cinzel_Decorative'] mb-2">
+            Ravenclaw
+          </h2>
+          <p class="text-gray-200 text-center">
+            Intelligence, creativity, learning, and wit. Famous members: Luna
+            Lovegood.
+          </p>
+        </div>
+      </a>
     </main>
-    <footer class="p-2 text-center p-5 -left-0 -bottom-0 w-full">
-      Copyright 2025
+
+    <!-- Sorting Quiz -->
+    <section class="relative z-10 max-w-3xl mx-auto mt-20 text-center">
+      <h2 class="text-3xl font-['Cinzel_Decorative'] text-[#d4af37] mb-4">
+        Find Your House
+      </h2>
+      <p class="text-gray-300 mb-6">
+        Not sure which house you belong in? Take this fun and accurate sorting
+        quiz!
+      </p>
+      <a
+        href="https://www.buzzfeed.com/eleanorbate/accurate-af-sorting-quiz"
+        target="_blank"
+        class="inline-block bg-[#d4af37] text-[#0a0a0f] font-bold px-6 py-3 rounded-xl hover:bg-yellow-400 transition-all duration-300 shadow-lg"
+      >
+        Take the Quiz
+      </a>
+    </section>
+
+    <!-- Footer -->
+    <footer
+      class="relative z-10 text-center mt-20 pb-10 text-gray-400 italic font-['Cormorant_Garamond']"
+    >
+      “It matters not what someone is born, but what they grow to be.”
     </footer>
   </body>
 </html>

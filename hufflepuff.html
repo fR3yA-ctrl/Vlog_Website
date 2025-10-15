@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <title>Hufflepuff House | Hogwarts Student Manual</title>
+
+    <style>
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-6px);
+        }
+      }
+      .animate-float {
+        animation: float 3s ease-in-out infinite;
+      }
+    </style>
+  </head>
+
+  <body
+    class="relative min-h-screen bg-[#1a1308] text-gray-200 overflow-x-hidden"
+  >
+    <!-- Background -->
+    <div
+      class="absolute inset-0 bg-[url('/Images/hufflepuff_bg.jpg')] bg-cover bg-center opacity-20 blur-sm"
+    ></div>
+    <div
+      class="absolute inset-0 bg-gradient-to-b from-[#1a1308]/80 via-[#33240d]/60 to-black/90"
+    ></div>
+
+    <!-- Return -->
+    <a
+      href="houses.html"
+      class="fixed top-6 left-6 bg-[#111827]/80 border border-[#ffcc33]/40 text-[#ffcc33] px-6 py-2 rounded-xl font-['Cinzel_Decorative'] shadow-lg hover:shadow-[0_0_15px_rgba(255,204,51,0.5)] hover:bg-[#111827]/90 transition-all duration-300 z-50"
+    >
+      ← Return
+    </a>
+
+    <!-- Header -->
+    <header class="relative z-10 text-center pt-24 px-6">
+      <img
+        src="/Images/hufflepuff.png"
+        alt="Hufflepuff Crest"
+        class="w-48 mx-auto animate-float drop-shadow-[0_0_25px_rgba(255,204,51,0.6)]"
+      />
+      <h1 class="text-5xl mt-6 font-['Cinzel_Decorative'] text-[#ffcc33]">
+        Hufflepuff
+      </h1>
+      <p
+        class="max-w-3xl mx-auto mt-6 font-['Cormorant_Garamond'] text-lg leading-relaxed text-gray-300"
+      >
+        The House of loyalty and kindness. Founded by the fair and wise
+        <span class="text-[#ffcc33]">Helga Hufflepuff</span>, this house values
+        hard work, patience, friendship, and honesty above all else.
+      </p>
+    </header>
+
+    <!-- House Information -->
+    <main class="relative z-10 max-w-5xl mx-auto mt-16 px-6 space-y-16">
+      <!-- Overview -->
+      <section class="bg-black/30 p-6 rounded-2xl shadow-lg">
+        <h2 class="text-3xl font-['Cinzel_Decorative'] text-[#ffcc33] mb-4">
+          Overview
+        </h2>
+        <p class="font-['Cormorant_Garamond'] leading-relaxed text-gray-300">
+          Hufflepuff House, founded by
+          <span class="text-[#ffcc33]">Helga Hufflepuff</span>, is known for
+          fairness, loyalty, and dedication. Its members are inclusive and
+          kind-hearted, valuing effort over talent. The Hufflepuff common room
+          is near the kitchens, filled with sunlight, earth tones, and warmth —
+          a true home away from home.
+        </p>
+      </section>
+
+      <!-- Common Room -->
+      <section class="bg-black/30 p-6 rounded-2xl shadow-lg">
+        <h2 class="text-3xl font-['Cinzel_Decorative'] text-[#ffcc66] mb-4">
+          Common Room
+        </h2>
+        <div class="flex flex-col lg:flex-row gap-6 items-center">
+          <img
+            src="/Images/hufflepuff_commonroom.jpg"
+            alt="Hufflepuff Common Room"
+            class="ww-full h-64 object-cover rounded-2xl shadow-lg transition-transform duration-500 group-hover:scale-105"
+          />
+          <p class="font-['Cormorant_Garamond'] text-gray-300">
+            The Hufflepuff common room is a cozy, earthy haven. Decorated with
+            plants, golden hues, and soft furniture, it feels like stepping into
+            a sunny burrow. The round doors and low ceilings create a peaceful,
+            welcoming atmosphere where students relax after long days.
+          </p>
+        </div>
+      </section>
+
+      <!-- Traits -->
+      <section class="bg-black/30 p-6 rounded-2xl shadow-lg">
+        <h2 class="text-3xl font-['Cinzel_Decorative'] text-[#ffcc33] mb-4">
+          Traits & Values
+        </h2>
+        <ul
+          class="list-disc pl-6 text-gray-300 font-['Cormorant_Garamond'] space-y-1"
+        >
+          <li>Dedication, patience, and loyalty</li>
+          <li>Fair play and acceptance of all</li>
+          <li>Honesty and strong work ethic</li>
+          <li>Kindness and community spirit</li>
+        </ul>
+      </section>
+
+      <!--Gallery-->
+      <section class="bg-black/30 p-6 rounded-2xl shadow-lg">
+        <h2
+          class="text-3xl font-['Cinzel_Decorative'] text-[#ffcc66] mb-6 text-center"
+        >
+          Scenes from Hufflepuff
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Image 1 -->
+          <div class="relative group">
+            <img
+              src="/Images/hufflepuff_commonroom_plants.png"
+              alt="Hufflepuff Common Room"
+              class="w-full h-64 object-cover rounded-2xl shadow-lg transition-transform duration-500 group-hover:scale-105 group-hover:shadow-[0_0_20px_rgba(250,204,21,0.4)]"
+            />
+            <p
+              class="absolute bottom-2 left-2 text-sm bg-black/60 px-3 py-1 rounded text-[#facc15] opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+            >
+              The cozy, sunlit roof of Hufflepuff Common Room with hanging
+              plants
+            </p>
+          </div>
+
+          <!-- Image 2 -->
+          <div class="relative group">
+            <img
+              src="/Images/hufflepuff_kitchen.png"
+              alt="Hufflepuff near the Kitchens"
+              class="w-full h-64 object-cover rounded-2xl shadow-lg transition-transform duration-500 group-hover:scale-105 group-hover:shadow-[0_0_20px_rgba(250,204,21,0.4)]"
+            />
+            <p
+              class="absolute bottom-2 left-2 text-sm bg-black/60 px-3 py-1 rounded text-[#facc15] opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+            >
+              Hogwarts Kitchen which is located near the entrance of the
+              Hufflepuff Common Room
+            </p>
+          </div>
+
+          <!-- Image 3 -->
+          <div class="relative group">
+            <img
+              src="/Images/hufflepuff_entrance.png"
+              alt="Herbology and Plants"
+              class="w-full h-64 object-cover rounded-2xl shadow-lg transition-transform duration-500 group-hover:scale-105 group-hover:shadow-[0_0_20px_rgba(250,204,21,0.4)]"
+            />
+            <p
+              class="absolute bottom-2 left-2 text-sm bg-black/60 px-3 py-1 rounded text-[#facc15] opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+            >
+              The entrance to the Hufflepuff Common Room through a stack of
+              barrels
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Famous Members -->
+      <section class="bg-black/30 p-6 rounded-2xl shadow-lg">
+        <h2 class="text-3xl font-['Cinzel_Decorative'] text-[#ffcc33] mb-4">
+          Notable Members
+        </h2>
+        <p class="font-['Cormorant_Garamond'] text-gray-300">
+          Newt Scamander, Cedric Diggory, Nymphadora Tonks, and Pomona Sprout
+          proudly carried the Hufflepuff name.
+        </p>
+      </section>
+
+      <!-- Fun Facts -->
+      <section class="bg-black/30 p-6 rounded-2xl shadow-lg">
+        <h2 class="text-3xl font-['Cinzel_Decorative'] text-[#ffcc33] mb-4">
+          Fun Facts
+        </h2>
+        <ul
+          class="list-disc pl-6 text-gray-300 font-['Cormorant_Garamond'] space-y-1"
+        >
+          <li>
+            The entrance to the Hufflepuff common room is hidden behind a stack
+            of barrels near the kitchen — the coziest and most secure entrance
+            of all houses.
+          </li>
+          <li>
+            Hufflepuffs are the least likely to produce dark wizards, known for
+            their strong moral compass.
+          </li>
+          <li>
+            The house element is Earth, symbolizing growth, strength, and
+            harmony with nature.
+          </li>
+        </ul>
+      </section>
+
+      <!-- Quote -->
+      <blockquote
+        class="italic text-[#ffcc33] text-2xl text-center font-['Cormorant_Garamond']"
+      >
+        “You might belong in Hufflepuff, where they are just and loyal.”
+      </blockquote>
+    </main>
+
+    <!-- Footer -->
+    <footer
+      class="relative z-10 text-center mt-20 pb-10 text-gray-400 italic font-['Cormorant_Garamond']"
+    >
+      “Those patient Hufflepuffs are true and unafraid of toil.”
+    </footer>
+  </body>
+</html>

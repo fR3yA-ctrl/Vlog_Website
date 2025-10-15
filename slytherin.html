@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <title>Slytherin House | Hogwarts Student Manual</title>
+
+    <style>
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-6px);
+        }
+      }
+      .animate-float {
+        animation: float 3s ease-in-out infinite;
+      }
+    </style>
+  </head>
+
+  <body
+    class="relative min-h-screen bg-[#0b1a14] text-gray-200 overflow-x-hidden"
+  >
+    <!-- Background -->
+    <div
+      class="absolute inset-0 bg-[url('/Images/slytherin_bg.jpg')] bg-cover bg-center opacity-20 blur-sm"
+    ></div>
+    <div
+      class="absolute inset-0 bg-gradient-to-b from-[#0b1a14]/80 via-[#10231a]/60 to-black/90"
+    ></div>
+
+    <!-- Return -->
+    <a
+      href="houses.html"
+      class="fixed top-6 left-6 bg-[#111827]/80 border border-[#00a86b]/40 text-[#00a86b] px-6 py-2 rounded-xl font-['Cinzel_Decorative'] shadow-lg hover:shadow-[0_0_15px_rgba(0,168,107,0.5)] hover:bg-[#111827]/90 transition-all duration-300 z-50"
+    >
+      ← Return
+    </a>
+
+    <!-- Header -->
+    <header class="relative z-10 text-center pt-24 px-6">
+      <img
+        src="/Images/slytherin.png"
+        alt="Slytherin Crest"
+        class="w-48 mx-auto animate-float drop-shadow-[0_0_25px_rgba(0,168,107,0.6)]"
+      />
+      <h1 class="text-5xl mt-6 font-['Cinzel_Decorative'] text-[#00a86b]">
+        Slytherin
+      </h1>
+      <p
+        class="max-w-3xl mx-auto mt-6 font-['Cormorant_Garamond'] text-lg leading-relaxed text-gray-300"
+      >
+        The House of ambition and cunning. Founded by the resourceful
+        <span class="text-[#00a86b]">Salazar Slytherin</span>, its members are
+        known for their determination, leadership, and strong sense of
+        self-preservation.
+      </p>
+    </header>
+
+    <!-- House Information -->
+    <main class="relative z-10 max-w-5xl mx-auto mt-16 px-6 space-y-16">
+      <!-- Overview -->
+      <section class="bg-black/30 p-6 rounded-2xl shadow-lg">
+        <h2 class="text-3xl font-['Cinzel_Decorative'] text-[#00a86b] mb-4">
+          Overview
+        </h2>
+        <p class="font-['Cormorant_Garamond'] leading-relaxed text-gray-300">
+          Slytherin House values ambition, resourcefulness, and cunning. Founded
+          by <span class="text-[#00a86b]">Salazar Slytherin</span>, the house is
+          known for producing many of the most influential witches and wizards
+          in magical history. The entrance to the common room lies behind a
+          concealed wall in the dungeons, near the Black Lake — creating a
+          mysterious and aquatic atmosphere.
+        </p>
+      </section>
+
+      <!-- Common Room -->
+      <section class="bg-black/30 p-6 rounded-2xl shadow-lg">
+        <h2 class="text-3xl font-['Cinzel_Decorative'] text-[#ffcc66] mb-4">
+          Common Room
+        </h2>
+        <div class="flex flex-col lg:flex-row gap-6 items-center">
+          <img
+            src="\Images\slytherin_commonroom.png"
+            alt="Slytherin Common Room"
+            class="w-full h-64 object-cover rounded-2xl shadow-lg transition-transform duration-500 hover:scale-105"
+          />
+          <p class="font-['Cormorant_Garamond'] text-gray-300">
+            The Slytherin common room is an underwater marvel. Lit by greenish
+            light from the Black Lake, its dark stone walls and silver lamps
+            give it a hauntingly elegant feel. Students often gather here to
+            strategize and discuss their next ambitious moves.
+          </p>
+        </div>
+      </section>
+
+      <!-- Traits -->
+      <section class="bg-black/30 p-6 rounded-2xl shadow-lg">
+        <h2 class="text-3xl font-['Cinzel_Decorative'] text-[#00a86b] mb-4">
+          Traits & Values
+        </h2>
+        <ul
+          class="list-disc pl-6 text-gray-300 font-['Cormorant_Garamond'] space-y-1"
+        >
+          <li>Ambition and leadership</li>
+          <li>Resourcefulness and cunning</li>
+          <li>Self-preservation and adaptability</li>
+          <li>A drive to achieve greatness</li>
+        </ul>
+      </section>
+
+      <!--Gallery-->
+      <section class="bg-black/30 p-6 rounded-2xl shadow-lg">
+        <h2
+          class="text-3xl font-['Cinzel_Decorative'] text-[#4ade80] mb-6 text-center"
+        >
+          Scenes from Slytherin
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Image 1 -->
+          <div class="relative group">
+            <img
+              src="/Images/slytherin_commonroom.png"
+              alt="Slytherin Common Room"
+              class="w-full h-64 object-cover rounded-2xl shadow-lg transition-transform duration-500 group-hover:scale-105 group-hover:shadow-[0_0_20px_rgba(74,222,128,0.4)]"
+            />
+            <p
+              class="absolute bottom-2 left-2 text-sm bg-black/60 px-3 py-1 rounded text-[#4ade80] opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+            >
+              The Slytherin Common Room beneath the Black Lake
+            </p>
+          </div>
+
+          <!-- Image 2 -->
+          <div class="relative group">
+            <img
+              src="/Images/slytherin_students.webp"
+              alt="Slytherin Students"
+              class="w-full h-64 object-cover rounded-2xl shadow-lg transition-transform duration-500 group-hover:scale-105 group-hover:shadow-[0_0_20px_rgba(74,222,128,0.4)]"
+            />
+            <p
+              class="absolute bottom-2 left-2 text-sm bg-black/60 px-3 py-1 rounded text-[#4ade80] opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+            >
+              Proud Slytherin students in their common room
+            </p>
+          </div>
+
+          <!-- Image 3 (Replaced with Merpeople or Giant Squid) -->
+          <div class="relative group">
+            <img
+              src="/Images/slytherin_entrance.webp"
+              alt="Merpeople near the Slytherin Common Room"
+              class="w-full h-64 object-cover rounded-2xl shadow-lg transition-transform duration-500 group-hover:scale-105 group-hover:shadow-[0_0_20px_rgba(74,222,128,0.4)]"
+            />
+            <p
+              class="absolute bottom-2 left-2 text-sm bg-black/60 px-3 py-1 rounded text-[#4ade80] opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+            >
+              The Entracnce to the SLytherin Common Room
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Famous Members -->
+      <section class="bg-black/30 p-6 rounded-2xl shadow-lg">
+        <h2 class="text-3xl font-['Cinzel_Decorative'] text-[#00a86b] mb-4">
+          Notable Members
+        </h2>
+        <p class="font-['Cormorant_Garamond'] text-gray-300">
+          Severus Snape, Draco Malfoy, Bellatrix Lestrange, Horace Slughorn, and
+          even Tom Riddle (Lord Voldemort) once called Slytherin home.
+        </p>
+      </section>
+
+      <!-- Fun Facts -->
+      <section class="bg-black/30 p-6 rounded-2xl shadow-lg">
+        <h2 class="text-3xl font-['Cinzel_Decorative'] text-[#00a86b] mb-4">
+          Fun Facts
+        </h2>
+        <ul
+          class="list-disc pl-6 text-gray-300 font-['Cormorant_Garamond'] space-y-1"
+        >
+          <li>
+            The common room’s view into the lake allows students to see
+            Grindylows and merpeople swimming by.
+          </li>
+          <li>
+            Despite their reputation, not all Slytherins are dark wizards — many
+            are simply ambitious and strategic.
+          </li>
+          <li>
+            The Sorting Hat notes that Slytherins often make great leaders due
+            to their confidence and decisiveness.
+          </li>
+        </ul>
+      </section>
+
+      <!-- Quote -->
+      <blockquote
+        class="italic text-[#00a86b] text-2xl text-center font-['Cormorant_Garamond']"
+      >
+        “Or perhaps in Slytherin you'll make your real friends, those cunning
+        folk use any means to achieve their ends.”
+      </blockquote>
+    </main>
+
+    <footer
+      class="relative z-10 text-center mt-20 pb-10 text-gray-400 italic font-['Cormorant_Garamond']"
+    >
+      “Ambition is the key to greatness.”
+    </footer>
+  </body>
+</html>

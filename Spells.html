@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <title>Hogwarts Legacy Spells</title>
+
+    <style>
+      @keyframes twinkle {
+        0%,
+        100% {
+          opacity: 0.2;
+          transform: translateY(0);
+        }
+        50% {
+          opacity: 1;
+          transform: translateY(-8px);
+        }
+      }
+      .sparkle {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: #d4af37;
+        border-radius: 50%;
+        opacity: 0.5;
+        animation: twinkle 3s infinite ease-in-out;
+      }
+    </style>
+  </head>
+  <body
+    class="relative min-h-screen bg-[#0a0a0f] text-gray-200 overflow-x-hidden"
+  >
+    <a
+      href="index.html"
+      class="fixed top-6 left-6 bg-[#111827]/80 border border-[#d4af37]/40 text-[#d4af37] px-6 py-2 rounded-xl font-['Cinzel_Decorative'] shadow-lg hover:shadow-[0_0_15px_rgba(212,175,55,0.5)] hover:bg-[#111827]/90 transition-all duration-300 z-50"
+    >
+      ← Return
+    </a>
+    </a>
+
+    <!-- Background -->
+    <div
+      class="absolute inset-0 bg-[url('/Images/hogwarts_castle.jpg')] bg-cover bg-center opacity-20 blur-sm"
+    ></div>
+    <div
+      class="absolute inset-0 bg-gradient-to-b from-[#0a0a0f]/80 via-[#0a0a0f]/60 to-[#000]/90"
+    ></div>
+
+    <!-- Sparkles -->
+    <div class="sparkle top-20 left-1/4"></div>
+    <div class="sparkle top-1/3 right-1/5 delay-300"></div>
+    <div class="sparkle bottom-1/4 left-1/3 delay-700"></div>
+    <div class="sparkle top-1/2 left-1/2 delay-500"></div>
+    <div class="sparkle bottom-1/3 right-1/3 delay-900"></div>
+
+    <!-- Header -->
+    <header class="relative pt-20 text-center">
+      <h1
+        class="text-5xl md:text-6xl font-['Cinzel_Decorative'] text-[#d4af37] drop-shadow-lg"
+      >
+        Hogwarts Legacy Spells
+      </h1>
+      <p
+        class="mt-6 text-lg font-['Cormorant_Garamond'] text-gray-300 max-w-3xl mx-auto leading-relaxed"
+      >
+        Hover over a spell to see its magical effect.
+      </p>
+    </header>
+
+    <!-- Spells Table -->
+    <main class="relative z-10 max-w-6xl mx-auto mt-16 px-6 overflow-x-auto">
+      <table
+        class="min-w-full border border-[#d4af37]/40 text-gray-200 rounded-xl overflow-hidden"
+      >
+        <thead class="bg-slate-900/80 text-[#d4af37] uppercase text-l">
+          <tr>
+            <th class="py-3 px-4 text-left border-b border-[#d4af37]/40">
+              Spell Name
+            </th>
+            <th class="py-3 px-4 text-left border-b border-[#d4af37]/40">
+              Pronunciation
+            </th>
+            <th class="py-3 px-4 text-left border-b border-[#d4af37]/40">
+              Effect
+            </th>
+          </tr>
+        </thead>
+        <tbody
+          class="bg-slate-900/60 divide-y divide-[#d4af37]/30 text-m font-['Cormorant_Garamond']"
+        >
+          <tr class="hover:bg-slate-800/60 transition">
+            <td class="py-3 px-4">Levioso</td>
+            <td class="py-3 px-4"><em>leh-VEE-oh-soh</em></td>
+            <td class="py-3 px-4">Levitate objects and enemies.</td>
+          </tr>
+          <tr class="hover:bg-slate-800/60 transition">
+            <td class="py-3 px-4">Transformation</td>
+            <td class="py-3 px-4"><em>trans-FOR-may-shun</em></td>
+            <td class="py-3 px-4">Transform objects into other forms.</td>
+          </tr>
+          <tr class="hover:bg-slate-800/60 transition">
+            <td class="py-3 px-4">Glacius</td>
+            <td class="py-3 px-4"><em>GLAY-see-us</em></td>
+            <td class="py-3 px-4">Freeze enemies and objects.</td>
+          </tr>
+          <tr class="hover:bg-slate-800/60 transition">
+            <td class="py-3 px-4">Arresto Momentum</td>
+            <td class="py-3 px-4"><em>ah-REH-stoh moh-MEN-tum</em></td>
+            <td class="py-3 px-4">Slow down enemies and projectiles.</td>
+          </tr>
+          <tr class="hover:bg-slate-800/60 transition">
+            <td class="py-3 px-4">Incendio</td>
+            <td class="py-3 px-4"><em>in-SEN-dee-oh</em></td>
+            <td class="py-3 px-4">Emit a burst of fire.</td>
+          </tr>
+          <tr class="hover:bg-slate-800/60 transition">
+            <td class="py-3 px-4">Bombarda</td>
+            <td class="py-3 px-4"><em>boh-MAR-dah</em></td>
+            <td class="py-3 px-4">Create a small explosion.</td>
+          </tr>
+          <tr class="hover:bg-slate-800/60 transition">
+            <td class="py-3 px-4">Expelliarmus</td>
+            <td class="py-3 px-4"><em>ex-PEL-ee-AR-mus</em></td>
+            <td class="py-3 px-4">Disarm opponents.</td>
+          </tr>
+          <tr class="hover:bg-slate-800/60 transition">
+            <td class="py-3 px-4">Confringo</td>
+            <td class="py-3 px-4"><em>con-FRIN-goh</em></td>
+            <td class="py-3 px-4">Emit a powerful fireball.</td>
+          </tr>
+          <tr class="hover:bg-slate-800/60 transition">
+            <td class="py-3 px-4">Diffindo</td>
+            <td class="py-3 px-4"><em>di-FIN-doh</em></td>
+            <td class="py-3 px-4">Sever objects and enemies.</td>
+          </tr>
+          <tr class="hover:bg-slate-800/60 transition">
+            <td class="py-3 px-4">Alohomora</td>
+            <td class="py-3 px-4"><em>ah-loh-ho-MOR-ah</em></td>
+            <td class="py-3 px-4">Unlock doors and objects.</td>
+          </tr>
+          <tr class="hover:bg-slate-800/60 transition">
+            <td class="py-3 px-4">Petrificus Totalus</td>
+            <td class="py-3 px-4"><em>peh-TRIH-fi-kus to-TAL-us</em></td>
+            <td class="py-3 px-4">Paralyze enemies temporarily.</td>
+          </tr>
+          <tr class="hover:bg-slate-800/60 transition">
+            <td class="py-3 px-4">Stupefy</td>
+            <td class="py-3 px-4"><em>STOO-peh-fee</em></td>
+            <td class="py-3 px-4">Stun and knock back enemies.</td>
+          </tr>
+          <tr class="hover:bg-slate-800/60 transition">
+            <td class="py-3 px-4">Protego</td>
+            <td class="py-3 px-4"><em>pro-TAY-go</em></td>
+            <td class="py-3 px-4">Create a magical shield to block attacks.</td>
+          </tr>
+          <tr class="hover:bg-slate-800/60 transition">
+            <td class="py-3 px-4">Accio</td>
+            <td class="py-3 px-4"><em>AH-see-oh</em></td>
+            <td class="py-3 px-4">Summon objects to the caster.</td>
+          </tr>
+          <tr class="hover:bg-slate-800/60 transition">
+            <td class="py-3 px-4">Depulso</td>
+            <td class="py-3 px-4"><em>deh-PUL-so</em></td>
+            <td class="py-3 px-4">Push objects and enemies away.</td>
+          </tr>
+          <tr class="hover:bg-slate-800/60 transition">
+            <td class="py-3 px-4">Descendo</td>
+            <td class="py-3 px-4"><em>deh-SEN-doh</em></td>
+            <td class="py-3 px-4">Make objects fall downwards.</td>
+          </tr>
+          <tr class="hover:bg-slate-800/60 transition">
+            <td class="py-3 px-4">Flipendo</td>
+            <td class="py-3 px-4"><em>flee-PEN-doh</em></td>
+            <td class="py-3 px-4">Flip or push objects/enemies.</td>
+          </tr>
+          <tr class="hover:bg-slate-800/60 transition">
+            <td class="py-3 px-4">Evanesco</td>
+            <td class="py-3 px-4"><em>eh-VAH-nes-co</em></td>
+            <td class="py-3 px-4">Vanish objects into thin air.</td>
+          </tr>
+          <tr class="hover:bg-slate-800/60 transition">
+            <td class="py-3 px-4">Wingardium Leviosa</td>
+            <td class="py-3 px-4"><em>win-GAR-dee-um leh-vee-OH-sah</em></td>
+            <td class="py-3 px-4">Levitate and control objects.</td>
+          </tr>
+          <tr class="hover:bg-slate-800/60 transition">
+            <td class="py-3 px-4">Disillusionment</td>
+            <td class="py-3 px-4"><em>dis-ill-LOO-shun-ment</em></td>
+            <td class="py-3 px-4">Become nearly invisible.</td>
+          </tr>
+          <tr class="hover:bg-slate-800/60 transition">
+            <td class="py-3 px-4">Lumos</td>
+            <td class="py-3 px-4"><em>LOO-mos</em></td>
+            <td class="py-3 px-4">Illuminate the tip of your wand.</td>
+          </tr>
+          <tr class="hover:bg-slate-800/60 transition">
+            <td class="py-3 px-4">Reparo</td>
+            <td class="py-3 px-4"><em>reh-PAH-roh</em></td>
+            <td class="py-3 px-4">Repair broken objects.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <footer
+        class="relative z-10 text-center mt-20 pb-10 text-gray-400 italic font-['Cormorant_Garamond']"
+      >
+        “Words are, in my not-so-humble opinion, our most inexhaustible source
+        of magic.”
+      </footer>
+    </main>
+  </body>
+</html>

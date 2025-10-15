@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <title>Potions</title>
+  </head>
+
+  <body
+    class="relative min-h-screen bg-[#0a0a0f] text-gray-200 font-['Cormorant_Garamond']"
+  >
+    <!-- Background -->
+    <div
+      class="absolute inset-0 bg-[url('/Images/potions_bg.jpg')] bg-cover bg-center opacity-20 blur-sm"
+    ></div>
+    <div
+      class="absolute inset-0 bg-gradient-to-b from-[#0a0a0f]/80 via-[#0a0a0f]/70 to-black"
+    ></div>
+
+    <!-- Header -->
+    <header class="relative text-center pt-16">
+      <h1
+        class="text-5xl font-['Cinzel_Decorative'] text-[#d4af37] drop-shadow-lg"
+      >
+        Potions & Elixirs
+      </h1>
+      <p class="mt-4 text-lg text-gray-300 italic max-w-3xl mx-auto">
+        “The subtle science and exact art of potion-making lies not in luck or
+        chance, but in precision and understanding.”
+      </p>
+    </header>
+
+    <!-- Return Button -->
+    <div class="relative text-center mt-8">
+      <a
+        href="index.html"
+        class="fixed top-6 left-6 bg-[#111827]/80 border border-[#d4af37]/40 text-[#d4af37] px-6 py-2 rounded-xl font-['Cinzel_Decorative'] shadow-lg hover:shadow-[0_0_15px_rgba(212,175,55,0.5)] hover:bg-[#111827]/90 transition-all duration-300 z-50"
+      >
+        ← Return
+      </a>
+    </div>
+
+    <!-- Ingredients Section -->
+    <main class="relative z-10 max-w-5xl mx-auto mt-12 px-6 space-y-12">
+      <section>
+        <h2
+          class="text-3xl text-[#d4af37] font-['Cinzel_Decorative'] mb-4 text-center"
+        >
+          Common Potion Ingredients
+        </h2>
+        <div class="overflow-x-auto">
+          <table
+            class="min-w-full border border-[#d4af37]/40 text-gray-300 text-left"
+          >
+            <thead class="bg-[#111827]/80 text-[#d4af37]">
+              <tr>
+                <th class="p-3 border-b border-[#d4af37]/40">Ingredient</th>
+                <th class="p-3 border-b border-[#d4af37]/40">
+                  Description / Use
+                </th>
+              </tr>
+            </thead>
+            <tbody class="bg-black/30">
+              <tr class="hover:bg-[#d4af37]/10 transition">
+                <td class="p-3">Fluxweed</td>
+                <td class="p-3">
+                  Used in Polyjuice Potion; must be picked at full moon.
+                </td>
+              </tr>
+              <tr class="hover:bg-[#d4af37]/10 transition">
+                <td class="p-3">Lacewing Flies</td>
+                <td class="p-3">Stewed for 21 days in Polyjuice Potion.</td>
+              </tr>
+              <tr class="hover:bg-[#d4af37]/10 transition">
+                <td class="p-3">Asphodel</td>
+                <td class="p-3">
+                  Used in Draught of Living Death; a potent sleeping potion.
+                </td>
+              </tr>
+              <tr class="hover:bg-[#d4af37]/10 transition">
+                <td class="p-3">Dittany</td>
+                <td class="p-3">
+                  Heals wounds and burns; key ingredient in Wiggenweld Potion.
+                </td>
+              </tr>
+              <tr class="hover:bg-[#d4af37]/10 transition">
+                <td class="p-3">Unicorn Hair</td>
+                <td class="p-3">
+                  Used for strengthening elixirs and purity-based potions.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Potions Section -->
+      <section>
+        <h2
+          class="text-3xl text-[#d4af37] font-['Cinzel_Decorative'] mb-4 text-center"
+        >
+          Notable Potions
+        </h2>
+        <div class="overflow-x-auto">
+          <table
+            class="min-w-full border border-[#d4af37]/40 text-gray-300 text-left"
+          >
+            <thead class="bg-[#111827]/80 text-[#d4af37]">
+              <tr>
+                <th class="p-3 border-b border-[#d4af37]/40">Potion</th>
+                <th class="p-3 border-b border-[#d4af37]/40">Pronunciation</th>
+                <th class="p-3 border-b border-[#d4af37]/40">Effect</th>
+              </tr>
+            </thead>
+            <tbody class="bg-black/30">
+              <tr class="hover:bg-[#d4af37]/10 transition">
+                <td class="p-3">Polyjuice Potion</td>
+                <td class="p-3"><i>PAW-lee-juice</i></td>
+                <td class="p-3">
+                  Allows the drinker to take on the form of another person.
+                </td>
+              </tr>
+              <tr class="hover:bg-[#d4af37]/10 transition">
+                <td class="p-3">Felix Felicis</td>
+                <td class="p-3"><i>FEE-lix fe-LEE-sis</i></td>
+                <td class="p-3">Grants temporary luck to the drinker.</td>
+              </tr>
+              <tr class="hover:bg-[#d4af37]/10 transition">
+                <td class="p-3">Wiggenweld Potion</td>
+                <td class="p-3"><i>WIG-en-weld</i></td>
+                <td class="p-3">
+                  Restores health and awakens someone from magical sleep.
+                </td>
+              </tr>
+              <tr class="hover:bg-[#d4af37]/10 transition">
+                <td class="p-3">Draught of Peace</td>
+                <td class="p-3"><i>DRAFT of peace</i></td>
+                <td class="p-3">Calms agitation and relieves anxiety.</td>
+              </tr>
+              <tr class="hover:bg-[#d4af37]/10 transition">
+                <td class="p-3">Amortentia</td>
+                <td class="p-3"><i>am-or-TEN-sha</i></td>
+                <td class="p-3">
+                  Powerful love potion with a unique scent for each person.
+                </td>
+              </tr>
+              <tr class="hover:bg-[#d4af37]/10 transition">
+                <td class="p-3">Thunderbrew</td>
+                <td class="p-3"><i>THUN-der-broo</i></td>
+                <td class="p-3">
+                  Creates a defensive storm around the drinker in combat.
+                </td>
+              </tr>
+              <tr class="hover:bg-[#d4af37]/10 transition">
+                <td class="p-3">Invisibility Potion</td>
+                <td class="p-3"><i>in-VIS-ih-bil-ih-tee</i></td>
+                <td class="p-3">Temporarily renders the drinker invisible.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer
+      class="relative z-10 text-center mt-20 pb-10 text-gray-400 italic font-['Cormorant_Garamond']"
+    >
+      "I can teach you how to bottle fame, brew glory, and even put a stopper in
+      death.”
+    </footer>
+  </body>
+</html>
